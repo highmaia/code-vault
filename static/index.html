@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Code Vault — Gerenciador privado de códigos com controle de uso." />
+  <title>Code Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="screen active">
+    <div class="login-box">
+      <div class="vault-logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">VAULT</span>
+        <span class="logo-bracket">]</span>
+      </div>
+      <p class="login-sub">Acesso restrito. Clique para entrar.</p>
+      <form id="login-form" autocomplete="off">
+        <button type="submit" class="btn-primary" id="login-btn">
+          ENTRAR
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="screen">
+
+    <header class="top-bar">
+      <div class="brand">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">VAULT</span>
+        <span class="logo-bracket">]</span>
+      </div>
+      <div class="stats-bar">
+        <span class="stat" id="stat-available">
+          <span class="stat-num" id="num-available">—</span>
+          <span class="stat-label">disponíveis</span>
+        </span>
+        <span class="stat-divider">/</span>
+        <span class="stat" id="stat-used-el">
+          <span class="stat-num" id="num-used">—</span>
+          <span class="stat-label">usados</span>
+        </span>
+      </div>
+      <button id="logout-btn" class="btn-ghost" title="Sair">SAIR ↗</button>
+    </header>
+
+    <main class="main-layout">
+
+      <!-- ADD CODES PANEL -->
+      <section class="panel panel-add">
+        <h2 class="panel-title">// ADICIONAR CÓDIGOS</h2>
+        <p class="panel-desc">Cole sua lista abaixo — um por linha ou separados por vírgula.</p>
+        <textarea
+          id="codes-textarea"
+          class="codes-input"
+          placeholder="ABC123&#10;DEF456&#10;GHI789"
+          rows="6"
+          spellcheck="false"
+        ></textarea>
+        <div class="add-actions">
+          <button id="add-btn" class="btn-primary">+ ADICIONAR</button>
+          <span id="add-feedback" class="feedback-msg"></span>
+        </div>
+      </section>
+
+      <!-- FILTERS -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">TODOS</button>
+        <button class="filter-btn" data-filter="available">DISPONÍVEIS</button>
+        <button class="filter-btn" data-filter="used">USADOS</button>
+        <button id="clear-used-btn" class="btn-danger-ghost" title="Apagar todos os códigos usados">
+          LIMPAR USADOS
+        </button>
+      </div>
+
+      <!-- CODES LIST -->
+      <section class="codes-section">
+        <div id="codes-list" class="codes-grid">
+          <div class="loading-state">Carregando...</div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
